@@ -61,7 +61,7 @@ export function HeroFilm({ film }: { film: StoryFilm }) {
           muted
           loop
           playsInline
-          preload="auto"
+          preload="metadata"
           aria-describedby="hero-film-description"
           onPlaying={() => setPlaying(true)}
           onPause={() => setPlaying(false)}

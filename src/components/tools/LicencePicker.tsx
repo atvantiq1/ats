@@ -25,7 +25,7 @@ export function LicencePicker({ fallback }: LicencePickerProps) {
       : "Manage every computer in your office from one console.";
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
       <div className="card grid gap-7 p-6 sm:p-8">
         <NumberStepper label="1. How many computers?" value={computers} onChange={setComputers} min={1} max={5000} />
         <ChoiceChips

@@ -75,7 +75,7 @@ export async function VerticalPage({ slug }: { slug: VerticalSlug }) {
                     {sector.points.slice(0, 3).map((point) => (
                       <li key={point} className="flex gap-2">
                         <Check className="mt-[0.15em] size-4 flex-none text-brand" />
-                        <span className="line-clamp-2">{point}</span>
+                        <span>{point}</span>
                       </li>
                     ))}
                   </ul>
@@ -138,17 +138,6 @@ export async function VerticalPage({ slug }: { slug: VerticalSlug }) {
         </section>
       ) : null}
 
-      <section className="section border-t border-line" aria-labelledby="closing-title">
-        <div className="wrap grid items-end gap-8 md:grid-cols-[1fr_auto]">
-          <div>
-            <h2 id="closing-title" className="title max-w-[20ch]">{vertical.closing.title}</h2>
-            <p className="lead mt-4">{vertical.closing.text}</p>
-          </div>
-          <Link href="/contact" className="btn btn-primary w-fit">
-            Send an enquiry <Arrow />
-          </Link>
-        </div>
-      </section>
     </>
   );
 }

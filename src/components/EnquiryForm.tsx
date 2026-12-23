@@ -105,8 +105,8 @@ export function EnquiryForm({
     ) : null;
 
   return (
-    <form ref={formRef} onSubmit={handleSubmit} noValidate className="grid gap-4">
-      <div className={compact ? "grid gap-4 sm:grid-cols-2" : "grid gap-4"}>
+    <form ref={formRef} onSubmit={handleSubmit} noValidate className="grid grid-cols-1 gap-4">
+      <div className={compact ? "grid grid-cols-1 gap-4 sm:grid-cols-2" : "grid grid-cols-1 gap-4"}>
         <div className="field">
           <label htmlFor={id("name")}>Your name</label>
           <input
@@ -194,7 +194,7 @@ export function EnquiryForm({
         <textarea
           id={id("message")}
           name="message"
-          maxLength={ENQUIRY_LIMITS.message}
+          maxLength={ENQUIRY_LIMITS.typedMessage}
           className={compact ? "!min-h-[5.5rem]" : undefined}
           aria-invalid={Boolean(errors.message)}
           aria-describedby={describe("message")}

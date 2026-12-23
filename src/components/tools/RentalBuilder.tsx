@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { ChoiceChips } from "@/components/tools/ChoiceChips";
+import { NumberStepper } from "@/components/tools/NumberStepper";
 import { rentalDurations, rentalEquipment } from "@/content/tools";
 
 interface RentalBuilderProps {
@@ -35,16 +36,13 @@ export function RentalBuilder({ fallback }: RentalBuilderProps) {
     setOptionId(next.options[Math.min(1, next.options.length - 1)].id);
   };
 
-  const clampQuantity = (value: number) =>
-    Math.max(MIN_QUANTITY, Math.min(MAX_QUANTITY, Number.isFinite(value) ? Math.round(value) : MIN_QUANTITY));
-
   const summary = useMemo(() => {
     const place = city.trim() ? ` in ${city.trim()}` : "";
     return `Rental request: ${quantity} × ${equipment.label} (${option.label}) for ${duration}${place}.`;
   }, [quantity, equipment.label, option.label, duration, city]);
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
       <div className="card grid gap-7 p-6 sm:p-8">
         <ChoiceChips
           label="1. What do you need?"
@@ -59,39 +57,7 @@ export function RentalBuilder({ fallback }: RentalBuilderProps) {
           value={option.id}
           onChange={setOptionId}
         />
-        <div>
-          <fieldset>
-            <legend className="mb-2.5 text-sm font-semibold text-muted">3. How many?</legend>
-            <div className="inline-flex items-center rounded-full border border-line bg-page p-1">
-              <button
-                type="button"
-                className="grid size-10 place-items-center rounded-full text-xl font-semibold text-brand-strong transition-colors hover:bg-tint"
-                onClick={() => setQuantity((value) => clampQuantity(value - 1))}
-                aria-label="One fewer"
-              >
-                −
-              </button>
-              <input
-                type="number"
-                inputMode="numeric"
-                min={MIN_QUANTITY}
-                max={MAX_QUANTITY}
-                value={quantity}
-                onChange={(event) => setQuantity(clampQuantity(Number(event.target.value)))}
-                className="w-16 bg-transparent text-center font-display text-xl font-bold tabular-nums outline-none"
-                aria-label="Quantity"
-              />
-              <button
-                type="button"
-                className="grid size-10 place-items-center rounded-full text-xl font-semibold text-brand-strong transition-colors hover:bg-tint"
-                onClick={() => setQuantity((value) => clampQuantity(value + 1))}
-                aria-label="One more"
-              >
-                +
-              </button>
-            </div>
-          </fieldset>
-        </div>
+        <NumberStepper label="3. How many?" value={quantity} onChange={setQuantity} min={MIN_QUANTITY} max={MAX_QUANTITY} />
         <div>
           <ChoiceChips
             label="4. For how long?"

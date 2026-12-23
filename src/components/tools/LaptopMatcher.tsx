@@ -24,7 +24,7 @@ export function LaptopMatcher({ fallback }: LaptopMatcherProps) {
   const summary = `Refurbished laptop request: ${use.label.toLowerCase()} use, budget ${budget}, quantity ${quantity}. Suggested spec: ${use.spec}.`;
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
       <div className="card grid gap-7 p-6 sm:p-8">
         <ChoiceChips
           label="1. What will you use it for?"
@@ -48,9 +48,6 @@ export function LaptopMatcher({ fallback }: LaptopMatcherProps) {
           <p className="text-sm font-semibold text-brand-deep">We suggest</p>
           <p className="mt-1 font-display text-xl font-bold leading-snug">{use.spec}</p>
           <ul className="mt-3 grid gap-1.5 text-[0.9375rem]">
-            <li className="flex gap-2">
-              <Check className="mt-[0.15em] size-4 flex-none text-brand" /> A++ or A+ condition, tested before delivery
-            </li>
             <li className="flex gap-2">
               <Check className="mt-[0.15em] size-4 flex-none text-brand" /> {refurbishedBrands.join(", ")}
             </li>

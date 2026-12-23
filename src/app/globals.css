@@ -539,6 +539,8 @@ textarea {
   .field select,
   .field textarea {
     width: 100%;
+    /* A field's built-in minimum width must never push a narrow form wider than the phone. */
+    min-width: 0;
     padding: 0.75rem 0.95rem;
     color: var(--color-text);
     background-color: var(--color-page);
@@ -604,7 +606,11 @@ textarea {
   .marquee-reverse .marquee-track {
     animation-direction: reverse;
   }
-  .marquee:hover .marquee-track {
+  /* Pauses for a mouse over it, for keyboard focus inside it, for a finger on it, and on request. */
+  .marquee:hover .marquee-track,
+  .marquee:focus-within .marquee-track,
+  .marquee:active .marquee-track,
+  .marquee[data-paused] .marquee-track {
     animation-play-state: paused;
   }
 }
@@ -622,7 +628,8 @@ textarea {
     row-gap: 0.75rem;
   }
   .marquee-track[aria-hidden="true"],
-  .marquee-echo {
+  .marquee-echo,
+  .marquee-toggle {
     display: none;
   }
 }

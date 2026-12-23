@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Arrow } from "@/components/Arrow";
 import { TradeIcon } from "@/components/TradeIcon";
@@ -19,6 +20,8 @@ interface MainNavProps {
 }
 
 const CLOSE_DELAY_MS = 160;
+/** Matches the `nav` breakpoint in globals.css, where the desktop menu takes over from the phone menu. */
+const DESKTOP_NAV_QUERY = "(min-width: 64rem)";
 
 function Chevron() {
   return (
@@ -42,6 +45,18 @@ export function MainNav({ trades, phone }: MainNavProps) {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const mobilePanelRef = useRef<HTMLDivElement>(null);
   const baseId = useId();
+  // The trade whose drop-down a mouse just opened by hovering, so the click that usually follows
+  // on its arrow keeps it open instead of closing it again.
+  const hoverOpened = useRef<VerticalSlug | null>(null);
+
+  // Any change of page closes the menus, however it happened (a link, or back and forward).
+  const pathname = usePathname();
+  const [shownPath, setShownPath] = useState(pathname);
+  if (pathname !== shownPath) {
+    setShownPath(pathname);
+    setOpenTrade(null);
+    setMobileOpen(false);
+  }
 
   const cancelClose = () => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
@@ -61,9 +76,13 @@ export function MainNav({ trades, phone }: MainNavProps) {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
-      const menuHadFocus = mobilePanelRef.current?.contains(document.activeElement) ?? false;
+      const focused = document.activeElement;
+      const mobileHadFocus = mobilePanelRef.current?.contains(focused) ?? false;
+      // In a desktop drop-down, focus goes back to the arrow that opened it.
+      const desktopItem = focused instanceof HTMLElement ? focused.closest<HTMLElement>("[data-trade-item]") : null;
       closeAll();
-      if (menuHadFocus) menuButtonRef.current?.focus();
+      if (mobileHadFocus) menuButtonRef.current?.focus();
+      else desktopItem?.querySelector<HTMLButtonElement>(".nav-split-toggle")?.focus();
     };
     const onPointer = (event: PointerEvent) => {
       if (navRef.current && !navRef.current.contains(event.target as Node)) setOpenTrade(null);
@@ -96,6 +115,17 @@ export function MainNav({ trades, phone }: MainNavProps) {
     };
   }, [mobileOpen]);
 
+  // Turning a tablet to landscape can hide the phone menu while it is open; close it then,
+  // or the page behind would stay locked.
+  useEffect(() => {
+    const desktop = window.matchMedia(DESKTOP_NAV_QUERY);
+    const onChange = (event: MediaQueryListEvent) => {
+      if (event.matches) setMobileOpen(false);
+    };
+    desktop.addEventListener("change", onChange);
+    return () => desktop.removeEventListener("change", onChange);
+  }, []);
+
   useEffect(() => cancelClose, []);
 
   return (
@@ -109,14 +139,20 @@ export function MainNav({ trades, phone }: MainNavProps) {
             <li
               key={trade.slug}
               className="relative"
+              data-trade-item
               // Only a real mouse opens on hover: on a touch screen the first tap must follow the link.
               onPointerEnter={(event) => {
                 if (event.pointerType !== "mouse") return;
                 cancelClose();
+                if (!isOpen) hoverOpened.current = trade.slug;
                 setOpenTrade(trade.slug);
               }}
               onPointerLeave={(event) => {
                 if (event.pointerType === "mouse") scheduleClose();
+              }}
+              // Tabbing out of a drop-down closes it, so it never sits open over the page.
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpenTrade(null);
               }}
             >
               <div className="nav-split" data-open={isOpen}>
@@ -129,7 +165,12 @@ export function MainNav({ trades, phone }: MainNavProps) {
                   aria-label={`${trade.name} services menu`}
                   aria-expanded={isOpen}
                   aria-controls={isOpen ? panelId : undefined}
-                  onClick={() => setOpenTrade(isOpen ? null : trade.slug)}
+                  onClick={() => {
+                    const openedByHover = hoverOpened.current === trade.slug;
+                    hoverOpened.current = null;
+                    if (isOpen && openedByHover) return;
+                    setOpenTrade(isOpen ? null : trade.slug);
+                  }}
                 >
                   <Chevron />
                 </button>

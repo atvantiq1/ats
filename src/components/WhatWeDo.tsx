@@ -23,8 +23,8 @@ export function WhatWeDo({ verticals, services }: WhatWeDoProps) {
             What <span className="accent">we do</span>
           </h2>
           <p className="lead">
-            {services.length} services across {verticals.length} areas. Each one has a page of its own with the details,
-            common questions and a quick quote form.
+            {services.length} services across {verticals.length} areas. Each has its own page with the details and a
+            quick quote form.
           </p>
         </div>
 

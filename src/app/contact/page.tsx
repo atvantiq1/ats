@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { mapsSearchUrl } from "@/lib/contact";
 import { getSite, getVerticals } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact",
   description:
     "Call, WhatsApp, email or send an enquiry to Aarav Telecom Solutions for Digital, IT and Telecom work across India. Open Monday to Saturday.",
-  alternates: { canonical: "/contact" },
-};
+  path: "/contact",
+});
 
 export default async function ContactPage() {
   const [site, verticals] = await Promise.all([getSite(), getVerticals()]);
@@ -90,7 +91,7 @@ export default async function ContactPage() {
         </dl>
       </div>
 
-      <section aria-labelledby="form-title" className="card self-start p-7 lg:p-10">
+      <section id="enquiry" data-quote-form aria-labelledby="form-title" className="card self-start scroll-mt-28 p-7 lg:p-10">
         <h2 id="form-title" className="heading mb-7">
           Send an enquiry
         </h2>

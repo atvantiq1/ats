@@ -8,7 +8,10 @@ export const ENQUIRY_LIMITS = {
   phone: 20,
   email: 120,
   service: 80,
-  message: 1500,
+  /** What a visitor can type in the message box. */
+  typedMessage: 1500,
+  /** The whole message: typed text plus a summary a planning tool may put in front of it. */
+  message: 2000,
 } as const;
 
 export interface EnquiryInput {
@@ -29,9 +32,16 @@ export type EnquiryValidation =
 const PHONE_PATTERN = /^\+?[0-9][0-9\s-]{8,17}$/;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-function readText(source: Record<string, unknown>, key: string): string {
+// Control characters never belong in a form field. One-line fields lose line breaks too,
+// so a name can never add lines to an email subject.
+const CONTROL_CHARACTERS = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
+const LINE_BREAKS = /[\r\n\t]+/g;
+
+function readText(source: Record<string, unknown>, key: string, multiline = false): string {
   const value = source[key];
-  return typeof value === "string" ? value.trim() : "";
+  if (typeof value !== "string") return "";
+  const clean = value.replace(CONTROL_CHARACTERS, "");
+  return (multiline ? clean.replace(/\r\n?/g, "\n") : clean.replace(LINE_BREAKS, " ")).trim();
 }
 
 export function validateEnquiry(raw: unknown): EnquiryValidation {
@@ -41,7 +51,7 @@ export function validateEnquiry(raw: unknown): EnquiryValidation {
     phone: readText(source, "phone"),
     email: readText(source, "email"),
     service: readText(source, "service"),
-    message: readText(source, "message"),
+    message: readText(source, "message", true),
   };
   const errors: EnquiryErrors = {};
 

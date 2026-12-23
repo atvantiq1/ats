@@ -254,8 +254,8 @@ export const verticals: Vertical[] = [
       ],
     },
     closing: {
-      title: "Tell us your monthly volume.",
-      text: "Share the channel and how many messages or calls you expect, and we'll reply with a plan and a price.",
+      title: "Sending messages in bulk?",
+      text: "Tell us the channel and how many messages or calls you expect each month, and we'll reply with a plan and a price.",
     },
   },
   {
@@ -272,7 +272,7 @@ export const verticals: Vertical[] = [
         headline: "Laptop, desktop and server on rent",
         shortTitle: "Rentals",
         summary:
-          "Get the equipment you need without buying it. Laptops start at ₹1,500 a month and desktops at ₹700 a month.",
+          "Get the equipment you need without buying it. Laptops start at ₹1,500 a month.",
         points: [
           "Laptops and desktops for offices, projects, training and events",
           "Servers, printers and GSM gateways",

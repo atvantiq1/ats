@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Arrow } from "@/components/Arrow";
+import { FooterCtaCopy, FooterCtaGate } from "@/components/FooterCta";
 import { LogoMark } from "@/components/Logo";
 import { mapsSearchUrl } from "@/lib/contact";
 import { getAllServices, getSite, getVerticals } from "@/lib/content";
@@ -69,37 +70,37 @@ export async function SiteFooter() {
 
   return (
     <footer>
-      <section className="relative overflow-hidden bg-navy text-white" aria-labelledby="footer-cta-title">
-        <SignalRings />
-        <div className="wrap relative grid gap-10 py-16 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:py-20">
-          <div>
-            <h2 id="footer-cta-title" className="title text-white">
-              Need it quickly? <span className="text-sky">Talk to us now.</span>
-            </h2>
-            <p className="mt-4 max-w-[46ch] text-lg text-white/85">
-              Tell us what you need, and we&apos;ll reply with a plan and a price.
-            </p>
-            <Link href="/contact" className="btn btn-sky mt-8">
-              Send an enquiry <Arrow />
-            </Link>
-          </div>
+      <FooterCtaGate hiddenOn={["/contact"]}>
+        <section className="relative overflow-hidden bg-navy text-white" aria-labelledby="footer-cta-title">
+          <SignalRings />
+          <div className="wrap relative grid gap-10 py-16 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:py-20">
+            <div>
+              <FooterCtaCopy
+                fallback={{ title: "Need it quickly?", text: "Tell us what you need, and we'll reply with a plan and a price." }}
+                byPath={Object.fromEntries(verticals.map((vertical) => [`/${vertical.slug}`, vertical.closing]))}
+              />
+              <Link href="/contact" className="btn btn-sky mt-8">
+                Send an enquiry <Arrow />
+              </Link>
+            </div>
 
-          <ul className="grid gap-3 lg:max-w-md lg:justify-self-end lg:w-full">
-            <ContactTile href={site.phone.href} icon="phone" label="Call us" value={site.phone.display} />
-            {site.whatsapp ? (
-              <ContactTile href={site.whatsapp.href} icon="chat" label="WhatsApp us" value={site.whatsapp.display} external />
-            ) : null}
-            <ContactTile href={`mailto:${site.email}`} icon="mail" label="Email us" value={site.email} />
-            <ContactTile
-              href={mapsSearchUrl(site)}
-              icon="pin"
-              label="Visit our office"
-              value={`${site.address.lines.at(-1) ?? ""}, ${site.address.locality}`}
-              external
-            />
-          </ul>
-        </div>
-      </section>
+            <ul className="grid gap-3 lg:max-w-md lg:justify-self-end lg:w-full">
+              <ContactTile href={site.phone.href} icon="phone" label="Call us" value={site.phone.display} />
+              {site.whatsapp ? (
+                <ContactTile href={site.whatsapp.href} icon="chat" label="WhatsApp us" value={site.whatsapp.display} external />
+              ) : null}
+              <ContactTile href={`mailto:${site.email}`} icon="mail" label="Email us" value={site.email} />
+              <ContactTile
+                href={mapsSearchUrl(site)}
+                icon="pin"
+                label="Visit our office"
+                value={`${site.address.lines.at(-1) ?? ""}, ${site.address.locality}`}
+                external
+              />
+            </ul>
+          </div>
+        </section>
+      </FooterCtaGate>
 
       <div className="overflow-hidden bg-soft">
         <div className="wrap grid gap-12 pb-12 pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] lg:gap-16">
@@ -123,7 +124,7 @@ export async function SiteFooter() {
             {site.hours ? <p className="mt-3 text-[0.9375rem] text-muted">{site.hours.display}</p> : null}
           </div>
 
-          <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
             {verticals.map((vertical) => (
               <nav key={vertical.slug} aria-labelledby={`footer-${vertical.slug}`}>
                 <h2 id={`footer-${vertical.slug}`} className="font-display text-base font-bold">

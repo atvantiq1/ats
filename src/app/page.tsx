@@ -39,7 +39,7 @@ export default async function HomePage() {
           </div>
           <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[0.9375rem] font-medium">
             {[
-              `One team for ${services.length} services`,
+              `${services.length} services, one point of contact`,
               `Based in ${site.address.locality}, serving ${site.areaServed.phrase}`,
               ...(site.hours ? ["Open Monday to Saturday"] : []),
             ].map((item) => (
@@ -76,7 +76,7 @@ export default async function HomePage() {
 
       <Approach steps={site.approach} />
 
-      <Clients names={site.clients} serviceCount={services.length} tradeCount={verticals.length} />
+      <Clients names={site.clients} />
     </>
   );
 }

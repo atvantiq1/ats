@@ -12,6 +12,9 @@ import type { VerticalSlug } from "@/content/types";
 import { getService, getSite } from "@/lib/content";
 import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from "@/lib/seo";
 
+/** How many other services of the same area a service page suggests. */
+const RELATED_COUNT = 6;
+
 const DEFAULT_PRICING_NOTE = "The price depends on exactly what you need. Tell us, and we'll send you a quote.";
 
 const STEPS = [
@@ -32,7 +35,10 @@ export async function ServicePage({ vertical: verticalSlug, service: serviceSlug
 
   const photo = images[serviceImage[service.slug] ?? tradeImage[verticalSlug]];
   const prices = service.prices ?? [];
-  const related = vertical.sectors.filter((sector) => sector.slug !== service.slug);
+  // The next few services in the area's order, wrapping round, so each page links onward to
+  // different neighbours and the list stays short; "All … services" links to the rest.
+  const position = vertical.sectors.findIndex((sector) => sector.slug === service.slug);
+  const related = [...vertical.sectors.slice(position + 1), ...vertical.sectors.slice(0, position)].slice(0, RELATED_COUNT);
   const fallback = { phone: site.phone, email: site.email };
   const crumbs = [
     { name: "Home", path: "/" },
@@ -54,14 +60,15 @@ export async function ServicePage({ vertical: verticalSlug, service: serviceSlug
       {service.faqs.length > 0 ? <JsonLd data={faqJsonLd(service.faqs)} /> : null}
 
       <section className="bg-[radial-gradient(ellipse_at_top_left,var(--color-tint),transparent_60%)]">
-        <div className="wrap grid items-start gap-x-12 gap-y-10 pb-14 pt-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:pb-20 lg:pt-10">
+        <div className="wrap grid grid-cols-1 items-start gap-x-12 gap-y-10 pb-14 pt-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:pb-20 lg:pt-10">
           <div>
             <Breadcrumbs crumbs={crumbs} />
             <h1 className="display mt-6 !text-[clamp(2.1rem,4.6vw,3.6rem)]">{service.headline}</h1>
             <p className="lead mt-5">{service.summary}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={site.phone.href} className="btn btn-primary">
-                Call now: {site.phone.display}
+                {/* On the narrowest phones "now:" is dropped so the number fits on one line. */}
+                Call<span className="hidden min-[360px]:inline"> now:</span> {site.phone.display}
               </a>
               <a href="#quote" className="btn btn-outline">
                 Get a quote <Arrow />
@@ -79,7 +86,7 @@ export async function ServicePage({ vertical: verticalSlug, service: serviceSlug
               sizes="(min-width: 1024px) 38rem, 92vw"
               className="aspect-[16/10] w-full rounded-[1.75rem] object-cover shadow-[0_30px_60px_-30px_rgb(12_38_92/0.45)]"
             />
-            <div id="quote" className="card relative z-10 mx-3 -mt-16 scroll-mt-28 p-6 shadow-(--shadow-lift) sm:mx-6 sm:p-7">
+            <div id="quote" data-quote-form className="card relative z-10 mx-3 -mt-16 scroll-mt-28 p-6 shadow-(--shadow-lift) sm:mx-6 sm:p-7">
               <h2 className="heading">Get a quote for {service.title}</h2>
               <p className="mb-5 mt-1.5 text-[0.9375rem] text-muted">
                 Leave your name and number, and we&apos;ll call you back with a plan and a price.
@@ -143,7 +150,7 @@ export async function ServicePage({ vertical: verticalSlug, service: serviceSlug
                         <th scope="row" className="py-3 pr-6 font-normal text-white/80">
                           {row.label}
                         </th>
-                        <td className="py-3 text-right font-semibold tabular-nums">{row.price}</td>
+                        <td className="py-3 pl-4 min-[360px]:whitespace-nowrap text-right font-semibold tabular-nums">{row.price}</td>
                       </tr>
                     ))}
                   </tbody>

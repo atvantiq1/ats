@@ -5,13 +5,14 @@ import { JsonLd } from "@/components/JsonLd";
 import { LaptopCatalogue } from "@/components/LaptopCatalogue";
 import { LAPTOPS_PATH, getLaptops, getSite } from "@/lib/content";
 import { breadcrumbJsonLd } from "@/lib/seo";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Laptops for rent and sale",
   description:
     "HP, Dell and Lenovo business laptops on rent from ₹1,500 a month, or refurbished in A++ and A+ condition. Models for students, offices, coding and design.",
-  alternates: { canonical: LAPTOPS_PATH },
-};
+  path: LAPTOPS_PATH,
+});
 
 export default async function LaptopsPage() {
   const [site, laptops] = await Promise.all([getSite(), getLaptops()]);

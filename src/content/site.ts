@@ -26,7 +26,7 @@ export const site: SiteContent = {
   },
   whatsapp: { display: "+91 78893 63199", href: "https://wa.me/917889363199" },
   profile:
-    "Aarav Telecom Solutions was founded in 2024 in Kharar, Punjab, and works with businesses across India. We cover three areas: digital communication, office IT and telecom tower engineering. One team handles all three, so you deal with a single vendor.",
+    "Aarav Telecom Solutions was founded in 2024 in Kharar, Punjab, and works with businesses across India. We cover three areas: digital communication, office IT and telecom tower engineering.",
   vision: "To be the first priority of our customers, wherever they are.",
   mission:
     "To add value for every client with quality Telecom and IT services, planned around cost optimisation.",

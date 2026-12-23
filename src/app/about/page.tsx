@@ -4,13 +4,14 @@ import { Clients } from "@/components/Clients";
 import { Leadership } from "@/components/Leadership";
 import { WhatWeDo } from "@/components/WhatWeDo";
 import { getAllServices, getSite, getVerticals } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About us",
   description:
     "Aarav Telecom Solutions: founded in 2024, serving businesses across India. Our vision, mission, leadership, services and customers.",
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+});
 
 export default async function AboutPage() {
   const [site, verticals, services] = await Promise.all([getSite(), getVerticals(), getAllServices()]);
@@ -54,7 +55,7 @@ export default async function AboutPage() {
 
       <Leadership leaders={site.leadership} />
 
-      <Clients names={site.clients} serviceCount={services.length} tradeCount={verticals.length} />
+      <Clients names={site.clients} />
     </>
   );
 }

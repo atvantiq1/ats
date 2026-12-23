@@ -6,11 +6,11 @@ import { site } from "@/content/site";
 
 /**
  * On phones, calling and asking for a quote stay one tap away at the bottom of every page.
- * Where the page has its own quote form (service pages), "Get a quote" jumps to it.
+ * Where the page has its own quote form (marked with data-quote-form), "Get a quote" jumps to it.
  */
 export function MobileActionBar() {
   const goToQuote = (event: MouseEvent<HTMLAnchorElement>) => {
-    const form = document.getElementById("quote");
+    const form = document.querySelector<HTMLElement>("[data-quote-form]");
     if (!form) return;
     event.preventDefault();
     form.scrollIntoView({ behavior: "smooth", block: "start" });

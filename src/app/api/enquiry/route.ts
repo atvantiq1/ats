@@ -1,19 +1,49 @@
 import { validateEnquiry, type EnquiryInput } from "@/lib/enquiry";
+import { readMailConfig } from "@/lib/mail-config";
+import { createRateLimiter } from "@/lib/rate-limit";
 
 const MAX_BODY_BYTES = 8_000;
 const RESEND_ENDPOINT = "https://api.resend.com/emails";
 
-interface MailConfig {
-  apiKey: string;
-  to: string;
-  from: string;
+// A real visitor sends one enquiry, perhaps a corrected second. Five in ten minutes from one
+// address is already generous; beyond that it is a script filling the inbox.
+const limiter = createRateLimiter({ limit: 5, windowMs: 10 * 60_000 });
+
+/** The visitor's address as the hosting proxy reports it; one shared key when it is missing. */
+function clientKey(request: Request): string {
+  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  return forwarded || request.headers.get("x-real-ip") || "unknown";
 }
 
-function readMailConfig(): MailConfig | null {
-  const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.ENQUIRY_TO_EMAIL;
-  const from = process.env.ENQUIRY_FROM_EMAIL;
-  return apiKey && to && from ? { apiKey, to, from } : null;
+/**
+ * Reads the body as text, stopping as soon as it passes the byte limit, so an oversized
+ * request is never held in memory whole. Returns null when it is too large.
+ */
+async function readBodyWithin(request: Request, maxBytes: number): Promise<string | null> {
+  const declared = Number(request.headers.get("content-length"));
+  if (Number.isFinite(declared) && declared > maxBytes) return null;
+  if (!request.body) return "";
+
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let received = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    received += value.byteLength;
+    if (received > maxBytes) {
+      await reader.cancel();
+      return null;
+    }
+    chunks.push(value);
+  }
+  const bytes = new Uint8Array(received);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return new TextDecoder().decode(bytes);
 }
 
 function logEvent(level: "info" | "error", event: string, detail: Record<string, unknown> = {}) {
@@ -40,8 +70,13 @@ function formatBody(enquiry: EnquiryInput): string {
 export async function POST(request: Request) {
   const requestId = crypto.randomUUID();
 
-  const raw = await request.text();
-  if (raw.length > MAX_BODY_BYTES) {
+  if (!limiter.take(clientKey(request))) {
+    logEvent("info", "rate_limited", { requestId });
+    return Response.json({ code: "rate_limited" }, { status: 429, headers: { "Retry-After": "600" } });
+  }
+
+  const raw = await readBodyWithin(request, MAX_BODY_BYTES);
+  if (raw === null) {
     return Response.json({ code: "too_large" }, { status: 413 });
   }
 

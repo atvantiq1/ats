@@ -3,6 +3,7 @@ import { site } from "@/content/site";
 import type { VerticalSlug } from "@/content/types";
 import { verticals } from "@/content/verticals";
 import { getService, servicePath } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
 
 /** Search engines show about 155 characters of a description; keep the whole line inside that. */
 const DESCRIPTION_LIMIT = 155;
@@ -49,13 +50,5 @@ export async function serviceMetadata(vertical: VerticalSlug, slug: string): Pro
   const { service } = found;
   const title = `${service.title} in ${site.address.locality}`;
   const description = descriptionWithCall(service.summary);
-  const path = servicePath(vertical, slug);
-
-  return {
-    title,
-    description,
-    alternates: { canonical: path },
-    openGraph: { title, description, url: path, type: "website" },
-    twitter: { card: "summary_large_image", title, description },
-  };
+  return pageMetadata({ title, description, path: servicePath(vertical, slug) });
 }

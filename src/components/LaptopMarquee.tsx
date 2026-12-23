@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Arrow } from "@/components/Arrow";
 import { LaptopCardBody } from "@/components/LaptopCard";
 import { LAPTOPS_PATH, getLaptops } from "@/lib/content";
+import { PausableMarquee } from "@/components/PausableMarquee";
 
 const COPY = {
   rent: {
@@ -58,13 +59,14 @@ export async function LaptopMarquee({ offer }: { offer: keyof typeof COPY }) {
           </Link>
         </div>
       </div>
-      <nav aria-label="Laptops" className="marquee marquee-slow">
+      <PausableMarquee
+        label="Laptops"
+        className="marquee-slow"
+        note="Typical configurations. Stock changes, so we confirm the exact laptop and specification with your quote."
+      >
         {track(false)}
         {track(true)}
-      </nav>
-      <p className="wrap mt-4 text-sm text-muted">
-        Typical configurations. Stock changes, so we confirm the exact laptop and specification with your quote.
-      </p>
+      </PausableMarquee>
     </section>
   );
 }

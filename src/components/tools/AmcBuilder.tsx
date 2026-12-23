@@ -30,7 +30,7 @@ export function AmcBuilder({ fallback }: AmcBuilderProps) {
   const summary = `IT AMC request: ${computers} computers/laptops, ${servers} server(s), ${printers} printer(s), network ${network === "Yes" ? "included" : "not included"}, support ${visits.toLowerCase()}.`;
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
       <div className="card grid gap-7 p-6 sm:p-8">
         <div className="flex flex-wrap gap-8">
           <NumberStepper label="Computers and laptops" value={computers} onChange={setComputers} max={2000} />

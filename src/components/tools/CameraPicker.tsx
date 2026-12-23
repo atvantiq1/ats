@@ -63,7 +63,7 @@ export function CameraPicker({ fallback }: CameraPickerProps) {
   const summary = `CCTV plan request: ${premisesLabel.toLowerCase()}, ${size} size, ${floors === "3" ? "3 or more" : floors} floor(s), outdoor cover ${outdoor}, ${days} days of recording. Estimate: ${plan.low} to ${plan.high} ${plan.type}, ${plan.recorder}-channel recorder, about ${plan.drive} TB storage.`;
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
       <div className="card grid gap-7 p-6 sm:p-8">
         <ChoiceChips label="1. Where do you need cameras?" options={PREMISES} value={premises} onChange={setPremises} />
         <ChoiceChips

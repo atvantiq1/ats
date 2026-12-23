@@ -38,7 +38,10 @@ export function LaptopCatalogue({ laptops, fallback }: LaptopCatalogueProps) {
 
   function ask(laptop: Laptop) {
     setChosen(laptop);
-    document.getElementById("laptop-quote")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const form = document.getElementById("laptop-quote");
+    form?.scrollIntoView({ behavior: "smooth", block: "start" });
+    // Move focus with the scroll, so keyboard and screen reader users land on the form too.
+    form?.querySelector<HTMLInputElement>("input[name='name']")?.focus({ preventScroll: true });
   }
 
   return (
@@ -90,7 +93,7 @@ export function LaptopCatalogue({ laptops, fallback }: LaptopCatalogueProps) {
         model or specification not shown here? Ask us.
       </p>
 
-      <section id="laptop-quote" className="mt-14 scroll-mt-28 lg:mt-20" aria-labelledby="laptop-quote-title">
+      <section id="laptop-quote" data-quote-form className="mt-14 scroll-mt-28 lg:mt-20" aria-labelledby="laptop-quote-title">
         <div className="card grid gap-8 p-6 shadow-(--shadow-lift) sm:p-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-12">
           <div>
             <h2 id="laptop-quote-title" className="title">

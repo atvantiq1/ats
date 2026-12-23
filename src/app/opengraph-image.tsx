@@ -1,7 +1,8 @@
 import { ImageResponse } from "next/og";
 import { site } from "@/content/site";
+import { SHARE_IMAGE } from "@/lib/metadata";
 
-export const alt = `${site.name}: Digital, IT and Telecom services in ${site.address.locality}`;
+export const alt = SHARE_IMAGE.alt;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

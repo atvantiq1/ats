@@ -4,8 +4,6 @@ import { Arrow } from "@/components/Arrow";
 interface ClientsProps {
   /** Customer names, set as text wordmarks until logo files are supplied. */
   names: string[];
-  serviceCount: number;
-  tradeCount: number;
 }
 
 /** Turns a list into a second, differently ordered row so the two strips never line up. */
@@ -37,17 +35,11 @@ function NameStrip({ names, reverse, hidden }: { names: string[]; reverse?: bool
 }
 
 /**
- * Customers the client named in his company profile, shown as two strips moving in
+ * Customers the client named in the company profile, shown as two strips moving in
  * opposite directions, with an invitation to become the next one.
  */
-export function Clients({ names, serviceCount, tradeCount }: ClientsProps) {
+export function Clients({ names }: ClientsProps) {
   if (names.length === 0) return null;
-
-  const facts = [
-    { value: String(serviceCount), label: "services under one roof" },
-    { value: String(tradeCount), label: "areas of work: Digital, IT and Telecom" },
-    { value: "1", label: "team from the first quote to support" },
-  ];
 
   return (
     <section className="section overflow-hidden" aria-labelledby="clients-title">
@@ -57,7 +49,7 @@ export function Clients({ names, serviceCount, tradeCount }: ClientsProps) {
             Teams that already <span className="accent">count on us.</span>
           </h2>
           <p className="lead">
-            These companies trust one team with their messaging, IT or telecom work. Yours can be next.
+            Businesses we work with on messaging, IT and telecom. Yours could be next.
           </p>
         </div>
         <Link href="/contact" className="btn btn-outline">
@@ -70,18 +62,6 @@ export function Clients({ names, serviceCount, tradeCount }: ClientsProps) {
         <NameStrip names={offsetOrder(names)} reverse hidden />
       </div>
 
-      <div className="wrap">
-        <ul className="mt-12 grid gap-6 border-t border-line pt-10 sm:grid-cols-3">
-          {facts.map((fact) => (
-            <li key={fact.label} className="flex items-baseline gap-4">
-              <span className="font-display text-5xl font-extrabold tracking-tight text-brand-strong tabular-nums">
-                {fact.value}
-              </span>
-              <span className="max-w-[18ch] text-[0.9375rem] leading-snug text-muted">{fact.label}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
     </section>
   );
 }

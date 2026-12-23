@@ -17,13 +17,21 @@ const STEPS: Record<Source, string[]> = {
   "No business email yet": ["We help you choose or connect a domain", "We set up Zoho Mail on it", "We create a mailbox for each person", "Your team starts using Zoho"],
 };
 
+/** How each starting point reads in the enquiry the sales team receives. */
+const SUMMARY: Record<Source, string> = {
+  "Gmail or Google Workspace": "move from Gmail or Google Workspace",
+  "Microsoft 365 or Outlook": "move from Microsoft 365 or Outlook",
+  "Email from my web host": "move from email at their web host",
+  "No business email yet": "new business email (none yet)",
+};
+
 /** "Where is your email now?": shows the move to Zoho for that starting point. */
 export function EmailMovePicker({ fallback }: EmailMovePickerProps) {
   const [source, setSource] = useState<Source>("Gmail or Google Workspace");
   const [users, setUsers] = useState("1 to 10");
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
       <div className="card grid gap-7 p-6 sm:p-8">
         <ChoiceChips
           label="1. Where is your email now?"
@@ -55,7 +63,7 @@ export function EmailMovePicker({ fallback }: EmailMovePickerProps) {
           { label: "Starting from", value: source },
           { label: "People", value: users },
         ]}
-        summary={`Zoho request: email currently with ${source.toLowerCase()}, ${users} people.`}
+        summary={`Zoho request: ${SUMMARY[source]}, for ${users} people.`}
         service="Zoho"
         idPrefix="zoho"
         submitLabel="Plan my move"

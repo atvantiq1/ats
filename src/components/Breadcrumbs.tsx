@@ -15,7 +15,8 @@ export function Breadcrumbs({ crumbs }: { crumbs: { name: string; path: string }
                 </span>
               ) : (
                 <>
-                  <Link href={crumb.path} className="hover:text-brand-strong">
+                  {/* Padding widens the tap area without moving the text. */}
+                  <Link href={crumb.path} className="-mx-1 -my-2 inline-block px-1 py-2 hover:text-brand-strong">
                     {crumb.name}
                   </Link>
                   <span aria-hidden="true">/</span>

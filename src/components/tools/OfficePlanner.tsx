@@ -49,7 +49,7 @@ export function OfficePlanner({ service, fallback }: OfficePlannerProps) {
   const summary = `Office IT plan request: ${seats} seats on ${floors} floor(s). Needs: ${needs.join(", ") || "network only"}. Estimate: about ${plan.points} network points, ${plan.switchPorts}${needs.includes("Wi-Fi") ? `, about ${plan.accessPoints} Wi-Fi access points` : ""}.`;
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
       <div className="card grid gap-7 p-6 sm:p-8">
         <div className="flex flex-wrap gap-8">
           <NumberStepper label="1. Number of seats" value={seats} onChange={setSeats} min={1} max={1000} />
