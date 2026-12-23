@@ -128,7 +128,7 @@ export function MessagePhone({ initial }: { initial: Channel }) {
       </div>
 
       <div>
-        <h3 className="heading">The same reminder, three ways</h3>
+        <h3 className="heading">Three channels, one message</h3>
         <p className="mt-2 text-muted">Tap a channel above the phone to see the difference.</p>
         <div className="card mt-6 overflow-x-auto p-0">
           <table className="w-full min-w-[34rem] text-left text-[0.9375rem]">

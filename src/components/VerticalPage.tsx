@@ -60,7 +60,7 @@ export async function VerticalPage({ slug }: { slug: VerticalSlug }) {
             <h2 id="services-title" className="title">
               Choose from our <span className="accent">{vertical.name}</span> services
             </h2>
-            <p className="lead">Each service has its own page with full details, questions and a quick quote form.</p>
+            <p className="lead">Each service has its own page with full details and a quick quote form.</p>
           </div>
           <ul className="grid gap-4 sm:grid-cols-2">
             {vertical.sectors.map((sector) => (

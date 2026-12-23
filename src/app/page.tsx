@@ -26,8 +26,8 @@ export default async function HomePage() {
             We do what <span className="accent">we commit.</span>
           </h1>
           <p className="lead mt-6">
-            Laptops on rent, refurbished laptops and WhatsApp messaging for businesses across India.
-            The same team in Kharar, Punjab also handles your office IT and telecom tower engineering.
+            Laptops on rent, refurbished laptops and WhatsApp messaging for businesses across India, along
+            with office IT and telecom tower engineering.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Link href="/contact" className="btn btn-primary">
@@ -41,7 +41,7 @@ export default async function HomePage() {
             {[
               `One team for ${services.length} services`,
               `Based in ${site.address.locality}, serving ${site.areaServed.phrase}`,
-              "Supply, setup and support",
+              ...(site.hours ? ["Open Monday to Saturday"] : []),
             ].map((item) => (
               <li key={item} className="flex items-center gap-2">
                 <Check className="size-4 text-brand" />
@@ -67,7 +67,7 @@ export default async function HomePage() {
               Three areas of work, <span className="accent">one vendor.</span>
             </h2>
             <p className="lead">
-              Open any service for full details, an instant planner and a quick quote form.
+              Open any service for full details and a quick quote form.
             </p>
           </div>
           <TradeCards verticals={verticals} />

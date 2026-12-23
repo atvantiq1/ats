@@ -7,10 +7,10 @@ const ROWS = [
   { key: "keyboard", label: "Keyboard" },
 ] as const;
 
-/** What each refurbished grade means, with the grade we stock highlighted. */
+/** What each refurbished grade means, best first, with the grades we stock highlighted. */
 export function GradeScale() {
   return (
-    <div className="grid gap-4 md:grid-cols-3">
+    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       {conditionGrades.map((grade) => (
         <article
           key={grade.grade}

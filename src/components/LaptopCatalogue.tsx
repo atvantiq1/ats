@@ -97,8 +97,8 @@ export function LaptopCatalogue({ laptops, fallback }: LaptopCatalogueProps) {
               Rent or buy a <span className="accent">laptop</span>
             </h2>
             <p className="lead mt-3">
-              Leave your name and number. Choose rent or buy, and tell us how many and for how long. We call you back with
-              what is in stock and a rate.
+              Leave your name and number. Choose rent or buy, and tell us how many and for how long. We&apos;ll call you back with
+              what is in stock and a price.
             </p>
             {chosen ? (
               <p className="mt-5 flex flex-wrap items-center gap-2">

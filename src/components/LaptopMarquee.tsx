@@ -10,15 +10,15 @@ const COPY = {
         Laptops you can <span className="accent">rent</span>
       </>
     ),
-    lead: "HP, Dell and Lenovo business laptops, for a day, a month or longer. Tap one for full details.",
+    lead: "Business laptops from HP, Dell and Lenovo. Tap one for full details.",
   },
   buy: {
     title: (
       <>
-        Refurbished laptops <span className="accent">in A+ condition</span>
+        Choose your <span className="accent">laptop</span>
       </>
     ),
-    lead: "HP, Dell and Lenovo business laptops, tested before delivery. Tap one for full details.",
+    lead: "Models for students, office work, coding and design. Tap one for full details.",
   },
 } as const;
 

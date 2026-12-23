@@ -132,7 +132,7 @@ export function CameraPicker({ fallback }: CameraPickerProps) {
           <p className="mt-4 text-xs text-white/70">A rough estimate. We confirm the exact plan after seeing your site.</p>
         </div>
         <div className="p-6 sm:p-7">
-          <p className="mb-5 text-[0.9375rem] text-muted">Send this plan with your name and number. We call you back.</p>
+          <p className="mb-5 text-[0.9375rem] text-muted">Send this plan with your name and number, and we&apos;ll call you back.</p>
           <EnquiryForm
             compact
             hideMessage

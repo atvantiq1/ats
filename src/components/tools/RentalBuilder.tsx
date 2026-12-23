@@ -130,12 +130,12 @@ export function RentalBuilder({ fallback }: RentalBuilderProps) {
           </p>
           {quantity >= BULK_FROM ? (
             <p className="mt-3 inline-block rounded-full bg-white/10 px-3 py-1 text-sm">
-              Bulk order: we will plan delivery and setup with you.
+              For a bulk order, we&apos;ll plan delivery and setup with you.
             </p>
           ) : null}
         </div>
         <div className="p-6 sm:p-7">
-          <p className="mb-5 text-[0.9375rem] text-muted">Add your name and number. We call back with a quote.</p>
+          <p className="mb-5 text-[0.9375rem] text-muted">Add your name and number, and we&apos;ll call you back with a quote.</p>
           <EnquiryForm
             compact
             hideMessage

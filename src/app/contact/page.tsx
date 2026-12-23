@@ -22,7 +22,7 @@ export default async function ContactPage() {
     <div className="wrap grid gap-x-14 gap-y-12 pb-20 pt-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:pb-28 lg:pt-20">
       <div>
         <h1 className="display max-w-[12ch]">Tell us what you need.</h1>
-        <p className="lead mt-6">Call, email or send the form. We reply with a plan and a rate.</p>
+        <p className="lead mt-6">Call, email or send the form, and we&apos;ll reply with a plan and a price.</p>
 
         <dl className="mt-10 grid gap-4">
           <div className="card p-6">

@@ -56,7 +56,7 @@ export function ServiceTool({ service, fallback }: ServiceToolProps) {
   if (channel) {
     return (
       <>
-        <ToolSection id="demo" title="See it on a phone" lead="One reminder message, sent by SMS, RCS and WhatsApp. Watch how each one arrives.">
+        <ToolSection id="demo" title="See it on a phone" lead="The same reminder, sent by SMS, RCS and WhatsApp. See how each one arrives.">
           <MessagePhone initial={channel} />
         </ToolSection>
         {channel === "whatsapp" ? (
@@ -66,7 +66,7 @@ export function ServiceTool({ service, fallback }: ServiceToolProps) {
                 <h2 id="setup-title" className="title">
                   We set it up <span className="accent">for you</span>
                 </h2>
-                <p className="lead">Getting the WhatsApp Business API live takes three steps. We handle them with you.</p>
+                <p className="lead">Going live takes three steps, and we take you through each one.</p>
               </div>
               <ol className="grid gap-4 md:grid-cols-3">
                 {WHATSAPP_SETUP.map((step, index) => (
@@ -111,7 +111,7 @@ export function ServiceTool({ service, fallback }: ServiceToolProps) {
       );
     case "antivirus":
       return (
-        <ToolSection id="licence" title="Find the right licence" lead="Tell us how many computers. We suggest the right product and send a quote.">
+        <ToolSection id="licence" title="Find the right licence" lead="Tell us how many computers you have, and we'll suggest the right product and send a quote.">
           <LicencePicker fallback={fallback} />
         </ToolSection>
       );
@@ -119,7 +119,7 @@ export function ServiceTool({ service, fallback }: ServiceToolProps) {
     case "networking":
     case "firewall":
       return (
-        <ToolSection id="plan" title="Plan your office IT" lead="Tell us the size of the office and what it needs. We turn it into a rough plan.">
+        <ToolSection id="plan" title="Plan your office IT" lead="Tell us the size of the office and what it needs, and we'll turn it into a rough plan.">
           <OfficePlanner service={service === "networking" ? "Networking" : service === "firewall" ? "Firewall" : "New Office IT Infra"} fallback={fallback} />
         </ToolSection>
       );
@@ -131,7 +131,7 @@ export function ServiceTool({ service, fallback }: ServiceToolProps) {
       );
     case "cctv":
       return (
-        <ToolSection id="plan" title="How many cameras do I need?" lead="Answer five quick questions for an estimate of your CCTV setup.">
+        <ToolSection id="plan" title="How many cameras do I need?" lead="Answer five quick questions to get an estimate for your CCTV setup.">
           <CameraPicker fallback={fallback} />
         </ToolSection>
       );
@@ -183,7 +183,7 @@ export function ServiceTool({ service, fallback }: ServiceToolProps) {
       return (
         <>
           <LaptopMarquee offer="rent" />
-          <ToolSection id="build" title="Build your rental" lead="Pick what you need. It takes under a minute and we reply with a quote.">
+          <ToolSection id="build" title="Build your rental" lead="Pick what you need. It takes less than a minute, and we'll reply with a quote.">
             <RentalBuilder fallback={fallback} />
           </ToolSection>
         </>
@@ -192,16 +192,16 @@ export function ServiceTool({ service, fallback }: ServiceToolProps) {
       return (
         <>
           <LaptopMarquee offer="buy" />
-          <ToolSection id="match" title="Find the right laptop" lead="Three taps. We send you matching laptops from our stock, with prices.">
+          <ToolSection id="match" title="Find the right laptop" lead="Three taps, and we'll send you matching laptops from our stock, with prices.">
             <LaptopMatcher fallback={fallback} />
           </ToolSection>
           <section className="section" aria-labelledby="grades-title">
             <div className="wrap">
               <div className="section-head">
                 <h2 id="grades-title" className="title">
-                  What <span className="accent">A+ condition</span> means
+                  What <span className="accent">A++ and A+</span> mean
                 </h2>
-                <p className="lead">Refurbished laptops are sold in grades. We stock only the top grade.</p>
+                <p className="lead">Refurbished laptops are sold in grades. We stock only the top two: A++ and A+.</p>
               </div>
               <GradeScale />
             </div>

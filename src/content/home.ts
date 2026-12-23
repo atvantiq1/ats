@@ -13,19 +13,19 @@ export const heroHighlights: HeroHighlight[] = [
   {
     service: "it-rentals",
     title: "Laptops on rent",
-    text: "From ₹1,500 a month, any quantity",
+    text: "Starts at ₹1,500 a month",
     image: "sceneRentals",
   },
   {
     service: "refurbished-laptops",
     title: "Refurbished laptops",
-    text: "HP, Dell and Lenovo in A+ condition",
+    text: "HP, Dell and Lenovo in A++ and A+ condition",
     image: "sceneRefurbished",
   },
   {
     service: "whatsapp-business-api",
     title: "WhatsApp Business API",
-    text: "Offers, updates and replies at scale",
+    text: "Offers, updates and replies to every customer",
     image: "sceneWhatsapp",
   },
 ];

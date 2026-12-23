@@ -32,7 +32,7 @@ export function ToolResult({ heading, title, lines, note, summary, service, idPr
         {note ? <p className="mt-3 text-xs text-white/70">{note}</p> : null}
       </div>
       <div className="p-6 sm:p-7">
-        <p className="mb-5 text-[0.9375rem] text-muted">Send this with your name and number. We call you back.</p>
+        <p className="mb-5 text-[0.9375rem] text-muted">Send this with your name and number, and we&apos;ll call you back.</p>
         <EnquiryForm
           compact
           hideMessage

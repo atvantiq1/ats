@@ -12,13 +12,13 @@ import type { VerticalSlug } from "@/content/types";
 import { getService, getSite } from "@/lib/content";
 import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from "@/lib/seo";
 
-const DEFAULT_PRICING_NOTE = "The price depends on your exact requirement. Share it with us and we send a quote.";
+const DEFAULT_PRICING_NOTE = "The price depends on exactly what you need. Tell us, and we'll send you a quote.";
 
 const STEPS = [
-  { title: "Tell us what you need", text: "Call, or send the short form with your details.", icon: ["M4 5h16v11H9l-5 4z"] },
-  { title: "Get a quote", text: "We confirm the requirement and send a plan and a rate.", icon: ["M7 3h7l4 4v14H7z", "M14 3v4h4", "M10 12h5M10 16h5"] },
-  { title: "We supply and set up", text: "Our team delivers, installs and tests at your site.", icon: ["M14.5 6.5a4 4 0 0 0-5.4 5L3.5 17v3.5H7l5.5-5.6a4 4 0 0 0 5-5.4l-2.6 2.6-2.4-.6-.6-2.4z"] },
-  { title: "We stay on for support", text: "Call us after handover, or keep it running under a yearly contract.", icon: ["M4 13a8 8 0 0 1 16 0", "M4 13v4a2 2 0 0 0 2 2h1v-6H4", "M20 13v4a2 2 0 0 1-2 2h-1v-6h3"] },
+  { title: "Tell us what you need", text: "Call us, or send the short form above.", icon: ["M4 5h16v11H9l-5 4z"] },
+  { title: "Get a quote", text: "We confirm the details and send you a plan and a price.", icon: ["M7 3h7l4 4v14H7z", "M14 3v4h4", "M10 12h5M10 16h5"] },
+  { title: "We supply and set up", text: "Our team delivers, installs and tests everything at your site.", icon: ["M14.5 6.5a4 4 0 0 0-5.4 5L3.5 17v3.5H7l5.5-5.6a4 4 0 0 0 5-5.4l-2.6 2.6-2.4-.6-.6-2.4z"] },
+  { title: "We stay on for support", text: "Call us any time after handover, or add a yearly maintenance contract.", icon: ["M4 13a8 8 0 0 1 16 0", "M4 13v4a2 2 0 0 0 2 2h1v-6H4", "M20 13v4a2 2 0 0 1-2 2h-1v-6h3"] },
 ];
 
 /**
@@ -59,14 +59,6 @@ export async function ServicePage({ vertical: verticalSlug, service: serviceSlug
             <Breadcrumbs crumbs={crumbs} />
             <h1 className="display mt-6 !text-[clamp(2.1rem,4.6vw,3.6rem)]">{service.headline}</h1>
             <p className="lead mt-5">{service.summary}</p>
-            <ul className="mt-6 grid gap-2.5">
-              {service.points.slice(0, 3).map((point) => (
-                <li key={point} className="flex gap-2.5">
-                  <Check className="mt-[0.2em] flex-none text-brand" />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={site.phone.href} className="btn btn-primary">
                 Call now: {site.phone.display}
@@ -75,9 +67,6 @@ export async function ServicePage({ vertical: verticalSlug, service: serviceSlug
                 Get a quote <Arrow />
               </a>
             </div>
-            <p className="mt-4 text-sm text-muted">
-              Office in {site.address.locality}, {site.address.region}. One team supplies, installs and supports.
-            </p>
           </div>
 
           <div className="relative">
@@ -93,7 +82,7 @@ export async function ServicePage({ vertical: verticalSlug, service: serviceSlug
             <div id="quote" className="card relative z-10 mx-3 -mt-16 scroll-mt-28 p-6 shadow-(--shadow-lift) sm:mx-6 sm:p-7">
               <h2 className="heading">Get a quote for {service.title}</h2>
               <p className="mb-5 mt-1.5 text-[0.9375rem] text-muted">
-                Leave your name and number. We call you back with a plan and a rate.
+                Leave your name and number, and we&apos;ll call you back with a plan and a price.
               </p>
               <EnquiryForm compact fixedService={service.title} idPrefix="quote" submitLabel="Request a call back" fallback={fallback} />
             </div>
@@ -109,7 +98,7 @@ export async function ServicePage({ vertical: verticalSlug, service: serviceSlug
             <h2 id="included-title" className="title">
               What you get with <span className="accent">{service.title}</span>
             </h2>
-            <p className="lead">Everything below is included. Ask us if you need something that is not listed.</p>
+            <p className="lead">Need something that is not listed? Just ask.</p>
           </div>
           <ul className="grid auto-rows-fr gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {service.points.map((point) => (

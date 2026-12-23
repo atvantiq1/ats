@@ -73,6 +73,14 @@ export const laptopQuantities = ["1", "2 to 5", "6 or more"] as const;
 
 export const conditionGrades = [
   {
+    grade: "A++",
+    stocked: true,
+    body: "Like new: no scratches, dents or marks at all",
+    screen: "Flawless: no marks, dead pixels or patches",
+    battery: "Tested and holding a strong charge",
+    keyboard: "Every key and the touchpad working, no visible wear",
+  },
+  {
     grade: "A+",
     stocked: true,
     body: "Looks close to new: no visible scratches or dents",

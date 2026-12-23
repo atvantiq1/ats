@@ -49,7 +49,7 @@ export function LaptopMatcher({ fallback }: LaptopMatcherProps) {
           <p className="mt-1 font-display text-xl font-bold leading-snug">{use.spec}</p>
           <ul className="mt-3 grid gap-1.5 text-[0.9375rem]">
             <li className="flex gap-2">
-              <Check className="mt-[0.15em] size-4 flex-none text-brand" /> A+ condition, tested before delivery
+              <Check className="mt-[0.15em] size-4 flex-none text-brand" /> A++ or A+ condition, tested before delivery
             </li>
             <li className="flex gap-2">
               <Check className="mt-[0.15em] size-4 flex-none text-brand" /> {refurbishedBrands.join(", ")}
@@ -66,7 +66,7 @@ export function LaptopMatcher({ fallback }: LaptopMatcherProps) {
       <div className="card self-start p-6 sm:p-7 lg:sticky lg:top-28">
         <p className="font-display text-xl font-bold">Get prices for matching laptops</p>
         <p className="mb-5 mt-1.5 text-[0.9375rem] text-muted">
-          We send you the laptops we have in stock that fit, with prices.
+          We&apos;ll send you the laptops in stock that fit, with prices.
         </p>
         <EnquiryForm
           compact

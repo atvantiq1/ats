@@ -9,7 +9,7 @@ import { breadcrumbJsonLd } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Laptops for rent and sale",
   description:
-    "HP, Dell and Lenovo business laptops on rent from ₹1,500 a month, or refurbished in A+ condition. Core i3, i5 and i7 models for students, offices, coding and design.",
+    "HP, Dell and Lenovo business laptops on rent from ₹1,500 a month, or refurbished in A++ and A+ condition. Models for students, offices, coding and design.",
   alternates: { canonical: LAPTOPS_PATH },
 };
 
@@ -32,7 +32,7 @@ export default async function LaptopsPage() {
           </h1>
           <p className="lead mt-5">
             HP, Dell and Lenovo business laptops. Rent from ₹1,500 a month, for a day, a month or longer, or buy
-            refurbished in A+ condition, tested before delivery.
+            refurbished in A++ or A+ condition, tested before delivery.
           </p>
           <p className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
             <Link href="/it/it-rentals" className="text-link">

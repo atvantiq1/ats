@@ -77,7 +77,7 @@ export async function SiteFooter() {
               Need it quickly? <span className="text-sky">Talk to us now.</span>
             </h2>
             <p className="mt-4 max-w-[46ch] text-lg text-white/85">
-              Tell us what you need. We reply with a plan and a quote, and the same team handles the work.
+              Tell us what you need, and we&apos;ll reply with a plan and a price.
             </p>
             <Link href="/contact" className="btn btn-sky mt-8">
               Send an enquiry <Arrow />
